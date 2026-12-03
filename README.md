@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.svg" alt="logo" width="120" height="120">
+
 # ESP8266 IoT Fall Detector
 
 **A low-cost wearable fall detector: an MPU6050 motion sensor on an ESP8266 that sends a WhatsApp alert through the Whatabot API when it sees a fall pattern.**
@@ -8,6 +10,8 @@
 ![Arduino](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?logo=arduino&logoColor=white)
 ![Sensor](https://img.shields.io/badge/Sensor-MPU6050-blue)
 ![Alerts](https://img.shields.io/badge/Alerts-WhatsApp%20(Whatabot)-25D366?logo=whatsapp&logoColor=white)
+
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
 </div>
 
@@ -19,7 +23,9 @@
 - Wi-Fi relay web server with `/set`, `/get`, `/switch`, `/uptime` endpoints (`relay_webserver/`).
 - Whatabot websocket client example (`whatabot_setup/`).
 
-## How the detector works (from `fall_detector.ino`)
+## Architecture
+
+How the detector works (from `fall_detector.ino`):
 
 ```mermaid
 flowchart LR
@@ -51,7 +57,7 @@ Wiring for the fall detector (`Wire.begin()` with no arguments uses the ESP8266 
 | SDA | GPIO4 (D2) |
 | SCL | GPIO5 (D1) |
 
-## Quickstart (flashing)
+## Quickstart
 
 1. Arduino IDE: add the ESP8266 board package (`http://arduino.esp8266.com/stable/package_esp8266com_index.json`), board "NodeMCU 1.0" or your module.
 2. Libraries: `UrlEncode`, `WhatabotAPIClient` (for `whatabot_setup`/`fall_detector`), `WiFiManager` (for `whatabot_setup`). `Wire`, `ESP8266WiFi`, `ESP8266HTTPClient` come with the core.
