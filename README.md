@@ -1,21 +1,49 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="logo" width="120" height="120">
+<table>
+<tr>
+<td width="170" align="center"><img src="assets/mascot.svg" width="140" alt="Cartoon blue ESP8266 board character with a gold antenna and Wi-Fi arcs, holding a phone showing an alert."></td>
+<td>
+<h1>ESP8266 IoT Fall Detector</h1>
+<b>A low-cost wearable fall detector: an MPU6050 on an ESP8266.</b><br>
+<b>It sends a WhatsApp alert through the Whatabot API.</b>
+</td>
+</tr>
+</table>
 
-# ESP8266 IoT Fall Detector
+<p align="center">
+<a href="#quickstart"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
+<img src="https://img.shields.io/badge/BOARD-ESP8266-E7352C?style=for-the-badge&labelColor=0D1117" alt="BOARD: ESP8266">
+<img src="https://img.shields.io/badge/SENSOR-MPU6050-2563EB?style=for-the-badge&labelColor=0D1117" alt="SENSOR: MPU6050">
+<img src="https://img.shields.io/badge/ALERTS-WHATSAPP-25D366?style=for-the-badge&labelColor=0D1117" alt="ALERTS: WHATSAPP">
+<img src="https://img.shields.io/badge/STACK-ARDUINO_C%2B%2B-00979D?style=for-the-badge&labelColor=0D1117" alt="STACK: ARDUINO C++">
+</p>
+<p align="center">
+<img src="https://img.shields.io/badge/ESP8266-E7352C?style=flat&logo=espressif&logoColor=white" alt="ESP8266">
+<img src="https://img.shields.io/badge/Arduino-00979D?style=flat&logo=arduino&logoColor=white" alt="Arduino">
+<img src="https://img.shields.io/badge/MPU6050-2563EB?style=flat" alt="MPU6050">
+<img src="https://img.shields.io/badge/I2C-475569?style=flat" alt="I2C">
+<img src="https://img.shields.io/badge/Wi--Fi-0EA5E9?style=flat" alt="Wi-Fi">
+<img src="https://img.shields.io/badge/Whatabot_API-25D366?style=flat&logo=whatsapp&logoColor=white" alt="Whatabot API">
+</p>
+<!-- LIVE_DEMO -->
 
-**A low-cost wearable fall detector: an MPU6050 motion sensor on an ESP8266 that sends a WhatsApp alert through the Whatabot API when it sees a fall pattern.**
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=upload+fall_detector%2Ffall_detector.ino" alt="Animated terminal line typing: upload fall_detector/fall_detector.ino">
 
-![ESP8266](https://img.shields.io/badge/ESP8266-NodeMCU-E7352C?logo=espressif&logoColor=white)
-![Arduino](https://img.shields.io/badge/Arduino-C%2B%2B-00979D?logo=arduino&logoColor=white)
-![Sensor](https://img.shields.io/badge/Sensor-MPU6050-blue)
-![Alerts](https://img.shields.io/badge/Alerts-WhatsApp%20(Whatabot)-25D366?logo=whatsapp&logoColor=white)
+<img src="assets/story.svg" width="100%" alt="Comic strip: an ESP8266 board worries a fall can go unseen, uses an MPU6050 to check free-fall, impact and stillness, and a detected fall pattern triggers a WhatsApp alert.">
 
 <p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
 <img src="assets/banner.svg" alt="Fall detector: MPU6050 reads motion, three-stage detection of free-fall, impact and stillness, then a WhatsApp alert through the Whatabot API." width="900">
 
 </div>
+
+## 📰 News
+
+- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
+- **2026-12-03**: README, sketch folders and wiring diagram; committed credentials replaced by placeholders (PR #1).
+- **2024-05-23**: Repository created; fall detector sketch and API notes uploaded.
+
 
 ## Features
 
