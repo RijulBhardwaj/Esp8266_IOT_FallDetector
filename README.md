@@ -57,6 +57,8 @@ Wiring for the fall detector (`Wire.begin()` with no arguments uses the ESP8266 
 | SDA | GPIO4 (D2) |
 | SCL | GPIO5 (D1) |
 
+![Wiring diagram](assets/wiring.svg)
+
 ## Quickstart
 
 1. Arduino IDE: add the ESP8266 board package (`http://arduino.esp8266.com/stable/package_esp8266com_index.json`), board "NodeMCU 1.0" or your module.
