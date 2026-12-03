@@ -13,6 +13,8 @@
 
 <p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
 
+<img src="assets/banner.svg" alt="Fall detector: MPU6050 reads motion, three-stage detection of free-fall, impact and stillness, then a WhatsApp alert through the Whatabot API." width="900">
+
 </div>
 
 ## Features
@@ -57,7 +59,7 @@ Wiring for the fall detector (`Wire.begin()` with no arguments uses the ESP8266 
 | SDA | GPIO4 (D2) |
 | SCL | GPIO5 (D1) |
 
-![Wiring diagram](assets/wiring.svg)
+![Wiring diagram: MPU6050 VCC to 3V3, GND to GND, SDA to GPIO4 (D2), SCL to GPIO5 (D1) on an ESP8266 NodeMCU](assets/wiring.svg)
 
 ## Quickstart
 
