@@ -1,8 +1,8 @@
  #include <WhatabotAPIClient.h>
           #include <WiFiManager.h>
           
-          #define WHATABOT_API_KEY "55a6355c-e089-4736-b2b1"
-          #define WHATABOT_CHAT_ID "+918310194568"
+          #define WHATABOT_API_KEY "YOUR_WHATABOT_API_KEY"
+          #define WHATABOT_CHAT_ID "+10000000000"
           #define WHATABOT_PLATFORM "whatsapp"
           
           WiFiManager wifiManager;

@@ -17,11 +17,11 @@ byte trigger2count=0; //stores the counts past since trigger 2 was set true
 byte trigger3count=0; //stores the counts past since trigger 3 was set true
 int angleChange=0;
 // WiFi network info.
-const char* ssid = "Cristiano Ronaldo";
-const char* password = "lionelmessi";
+const char* ssid = "YOUR_WIFI_SSID";
+const char* password = "YOUR_WIFI_PASSWORD";
 //
-String mobile_number = "+918310194568";
-String api_key = "385069b8-f7ad-4c7e-b430";
+String mobile_number = "+10000000000";
+String api_key = "YOUR_WHATABOT_API_KEY";
 //send message
 void send_whatsapp_message(String message){
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="t d"><title id="t">Fall detector wiring (fall_detector.ino)</title><desc id="d">MPU6050 GY-521 connected to an ESP8266 NodeMCU: VCC to 3V3, GND to GND, SDA to GPIO4 (D2), SCL to GPIO5 (D1). Alerts go over Wi-Fi to the Whatabot HTTP API and on to WhatsApp.</desc>
+<rect width="1200" height="600" rx="18" fill="#f8fafc"/>
+<text x="600" y="56" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Fall detector wiring (fall_detector.ino)</text>
+<rect x="60" y="110" width="300" height="370" rx="14" fill="#fecdd3" stroke="#334155" stroke-width="2"/><text x="210" y="291" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">MPU6050 (GY-521)</text><text x="210" y="321" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#334155">I2C address 0x68</text>
+<rect x="840" y="110" width="300" height="370" rx="14" fill="#bfdbfe" stroke="#334155" stroke-width="2"/><text x="990" y="291" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">ESP8266 (NodeMCU)</text><text x="990" y="321" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#334155">Wire.begin() default I2C</text>
+<path d="M360 170 H840" stroke="#ef4444" stroke-width="4" fill="none"/>
+<text x="378" y="156" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">VCC</text>
+<text x="822" y="156" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">3V3</text>
+<path d="M360 260 H840" stroke="#111827" stroke-width="4" fill="none"/>
+<text x="378" y="246" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">GND</text>
+<text x="822" y="246" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">GND</text>
+<path d="M360 350 H840" stroke="#0ea5e9" stroke-width="4" fill="none"/>
+<text x="378" y="336" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">SDA</text>
+<text x="822" y="336" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">GPIO4 (D2)</text>
+<path d="M360 440 H840" stroke="#10b981" stroke-width="4" fill="none"/>
+<text x="378" y="426" text-anchor="start" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">SCL</text>
+<text x="822" y="426" text-anchor="end" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#0f172a">GPIO5 (D1)</text>
+<text x="600" y="548" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#334155">Alert path: ESP8266 Wi-Fi to Whatabot HTTP API to WhatsApp</text>
+</svg>
