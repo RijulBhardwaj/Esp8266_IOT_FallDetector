@@ -6,8 +6,9 @@
 #define OFF LOW
 
 ESP8266WebServer server(80);
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
+#include "secrets.h"  // copy secrets.h.example to secrets.h (gitignored)
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
 byte tries = 10;  // Wi-Fi connect retries
 bool STATE = false;
 

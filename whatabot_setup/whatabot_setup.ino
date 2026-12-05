@@ -1,8 +1,9 @@
  #include <WhatabotAPIClient.h>
           #include <WiFiManager.h>
           
-          #define WHATABOT_API_KEY "YOUR_WHATABOT_API_KEY"
-          #define WHATABOT_CHAT_ID "+10000000000"
+          // WHATABOT_API_KEY and WHATABOT_PHONE come from secrets.h (copy secrets.h.example).
+          #include "secrets.h"
+          #define WHATABOT_CHAT_ID WHATABOT_PHONE
           #define WHATABOT_PLATFORM "whatsapp"
           
           WiFiManager wifiManager;
