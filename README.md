@@ -27,6 +27,9 @@
 <img src="https://img.shields.io/badge/Whatabot_API-25D366?style=flat&logo=whatsapp&logoColor=white" alt="Whatabot API">
 </p>
 <!-- LIVE_DEMO -->
+<p align="center">
+<a href="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm" alt="CI (firmware compile)"></a>
+</p>
 
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=upload+fall_detector%2Ffall_detector.ino" alt="Animated terminal line typing: upload fall_detector/fall_detector.ino">
 
@@ -44,6 +47,46 @@
 - **2026-12-03**: README, sketch folders and wiring diagram; committed credentials replaced by placeholders (PR #1).
 - **2024-05-23**: Repository created; fall detector sketch and API notes uploaded.
 
+
+## Example output
+
+No screenshots (firmware, no UI). Real serial output from the sensor demo, recorded earlier by the author (`docs/GyroValues.txt`, first lines; this is the MPU6050 read-out used to calibrate, not a fall alert):
+
+```
+Acceleration X: -76.84, Y: -55.16, Z: -38.58 m/s^2
+Rotation X: -3.27, Y: 0.00, Z: -13.43 rad/s
+
+Acceleration X: -140.27, Y: -52.71, Z: -38.58 m/s^2
+Rotation X: -3.27, Y: 0.00, Z: -16.70 rad/s
+```
+
+The fall detector itself prints the scaled acceleration each loop and a trigger message at each stage; it has not been run on hardware in this repository.
+
+## Quick start
+
+```bash
+cp fall_detector/secrets.h.example fall_detector/secrets.h   # then fill in Wi-Fi and Whatabot values
+arduino-cli core install esp8266:esp8266
+arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 fall_detector
+```
+
+Full flashing steps and libraries are under "Quickstart" below. There is no web UI, so there is no deploy step beyond flashing the board.
+
+## Tests
+
+No unit tests. The "test" is the CI compile check: `.github/workflows/ci.yml` compiles all four sketches (`fall_detector`, `relay_webserver`, `whatabot_setup`, `gyro_roll_pitch_yaw`) for `esp8266:esp8266:nodemcuv2` on every push and pull request. Not flashed or run on hardware.
+
+## Who it's for
+
+Hobbyists and students prototyping a low-cost wearable alert with an ESP8266 and an MPU6050. Not a certified medical or safety device.
+
+## Metrics
+
+None: no detection accuracy or false-alarm data exists in the repository.
+
+## Data & licences
+
+No datasets. Third-party: Whatabot API (service terms apply), Arduino libraries under their own licences. No LICENSE file yet.
 
 ## Features
 
@@ -152,6 +195,10 @@ State machine (all counts are loop iterations, not clock time; there is no `dela
 
 Code comments mention 0.4 g, 3 g, 0.5 s and 80-100 degrees; these do not match the numeric thresholds above, which are the ones that apply. Note also that the register reads shift the high byte by 9 instead of 8 (see Known issues), which distorts the scaled values; the offsets were tuned against that code, so the "about 0.2 g / 1.2 g" figures are approximate. Thresholds were set by the authors and are not validated.
 
+## Limitations
+
+Thresholds are untuned and not validated on hardware.
+
 ### Limitations of threshold-based fall detection
 
 - False positives: dropping or throwing the device, sitting down hard then staying still, a sharp jolt in a vehicle, or putting the device down after a quick turn can reproduce free-fall, spike and stillness.
@@ -176,7 +223,7 @@ docs/GyroValues.txt                        sample serial output
 - The raw-register reads in `fall_detector.ino` shift the high byte by 9 (`<<9`); the MPU6050 datasheet layout is a shift by 8. Calibration offsets were tuned with this code, so verify before changing.
 - The Wi-Fi connect loop has no timeout and the main loop has no delay, so detection windows are not in real time units.
 
-## Results
+## Results (see Metrics)
 
 None recorded; no detection accuracy or false-alarm data exists in the repository.
 
