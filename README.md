@@ -35,7 +35,7 @@
 
 <img src="assets/story.svg" width="100%" alt="Comic strip: an ESP8266 board worries a fall can go unseen, uses an MPU6050 to check free-fall, impact and stillness, and a detected fall pattern triggers a WhatsApp alert.">
 
-<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quickstart</a> · <a href="#example-output">Example output</a> · <a href="#roadmap">Roadmap</a></p>
 
 <img src="assets/banner.svg" alt="Fall detector: MPU6050 reads motion, three-stage detection of free-fall, impact and stillness, then a WhatsApp alert through the Whatabot API." width="900">
 
