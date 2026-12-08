@@ -1,0 +1,33 @@
+name: Compile firmware
+on:
+  push:
+  pull_request:
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sketch: [fall_detector, relay_webserver, whatabot_setup, gyro_roll_pitch_yaw]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP8266 core and libraries
+        run: |
+          arduino-cli config init
+          arduino-cli config add board_manager.additional_urls http://arduino.esp8266.com/stable/package_esp8266com_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp8266:esp8266@3.1.2
+          arduino-cli lib install UrlEncode WiFiManager ArduinoJson ArduinoWebsockets
+          # WhatabotAPIClient is not in the Arduino library index; install from GitHub (pinned commit).
+          LIBS="$(arduino-cli config get directories.user)/libraries"
+          mkdir -p "$LIBS"
+          git clone https://github.com/WhatabotAPI/WhatabotAPIClient.git "$LIBS/WhatabotAPIClient"
+          git -C "$LIBS/WhatabotAPIClient" checkout e884214854054c72a3cb63d472f3368f81a9c43e
+      - name: Create placeholder secrets.h
+        run: |
+          if [ -f "${{ matrix.sketch }}/secrets.h.example" ]; then
+            cp "${{ matrix.sketch }}/secrets.h.example" "${{ matrix.sketch }}/secrets.h"
+          fi
+      - name: Compile
+        run: arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 "${{ matrix.sketch }}"

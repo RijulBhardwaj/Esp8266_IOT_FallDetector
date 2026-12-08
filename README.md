@@ -12,7 +12,7 @@
 </table>
 
 <p align="center">
-<a href="#quickstart"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
+<a href="#quick-start"><img src="https://img.shields.io/badge/QUICK_START-RUN_IT-22C55E?style=for-the-badge&labelColor=0D1117" alt="QUICK START: RUN IT"></a>
 <img src="https://img.shields.io/badge/BOARD-ESP8266-E7352C?style=for-the-badge&labelColor=0D1117" alt="BOARD: ESP8266">
 <img src="https://img.shields.io/badge/SENSOR-MPU6050-2563EB?style=for-the-badge&labelColor=0D1117" alt="SENSOR: MPU6050">
 <img src="https://img.shields.io/badge/ALERTS-WHATSAPP-25D366?style=for-the-badge&labelColor=0D1117" alt="ALERTS: WHATSAPP">
@@ -27,23 +27,19 @@
 <img src="https://img.shields.io/badge/Whatabot_API-25D366?style=flat&logo=whatsapp&logoColor=white" alt="Whatabot API">
 </p>
 <!-- LIVE_DEMO -->
+<p align="center">
+<a href="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm" alt="CI (firmware compile)"></a>
+</p>
 
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=upload+fall_detector%2Ffall_detector.ino" alt="Animated terminal line typing: upload fall_detector/fall_detector.ino">
 
 <img src="assets/story.svg" width="100%" alt="Comic strip: an ESP8266 board worries a fall can go unseen, uses an MPU6050 to check free-fall, impact and stillness, and a detected fall pattern triggers a WhatsApp alert.">
 
-<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quickstart">Quickstart</a> · <a href="#results">Results</a> · <a href="#roadmap">Roadmap</a></p>
+<p><a href="#features">Features</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quickstart</a> · <a href="#example-output">Example output</a> · <a href="#roadmap">Roadmap</a></p>
 
 <img src="assets/banner.svg" alt="Fall detector: MPU6050 reads motion, three-stage detection of free-fall, impact and stillness, then a WhatsApp alert through the Whatabot API." width="900">
 
 </div>
-
-## 📰 News
-
-- **2026-12-03**: Illustrated README: mascot, comic strip and badge grid.
-- **2026-12-03**: README, sketch folders and wiring diagram; committed credentials replaced by placeholders (PR #1).
-- **2024-05-23**: Repository created; fall detector sketch and API notes uploaded.
-
 
 ## Features
 
@@ -52,6 +48,14 @@
 - Roll/pitch/yaw demo with a complementary filter (`gyro_roll_pitch_yaw/`) used to read the sensor.
 - Wi-Fi relay web server with `/set`, `/get`, `/switch`, `/uptime` endpoints (`relay_webserver/`).
 - Whatabot websocket client example (`whatabot_setup/`).
+
+## Use cases
+
+- **Hobbyists and students** prototyping a low-cost wearable alert with an ESP8266 and an MPU6050.
+- **Teaching** three-stage threshold detection, I2C sensor reads and calling a web API from a microcontroller.
+- **Reference sketches** for a Wi-Fi relay web server and a Whatabot websocket client.
+
+Not a certified medical or safety device.
 
 ## Architecture
 
@@ -89,33 +93,111 @@ Wiring for the fall detector (`Wire.begin()` with no arguments uses the ESP8266 
 
 ![Wiring diagram: MPU6050 VCC to 3V3, GND to GND, SDA to GPIO4 (D2), SCL to GPIO5 (D1) on an ESP8266 NodeMCU](assets/wiring.svg)
 
-## Quickstart
+## Libraries
 
-1. Arduino IDE: add the ESP8266 board package (`http://arduino.esp8266.com/stable/package_esp8266com_index.json`), board "NodeMCU 1.0" or your module.
-2. Libraries: `UrlEncode`, `WhatabotAPIClient` (for `whatabot_setup`/`fall_detector`), `WiFiManager` (for `whatabot_setup`). `Wire`, `ESP8266WiFi`, `ESP8266HTTPClient` come with the core.
-3. Open `fall_detector/fall_detector.ino`. Set `ssid`, `password`, `mobile_number` and `api_key` (placeholders in the file; get a key from Whatabot). Do not commit real values.
-4. Upload at 115200 baud, open the Serial Monitor at 9600 (the sketch uses `Serial.begin(9600)`), and watch the trigger messages.
+CI pins only the ESP8266 core (3.1.2) and the `WhatabotAPIClient` commit; the other libraries are installed at their latest Library Manager version, so the table lists sources rather than versions.
 
-This README's PR did not flash or compile the sketches (no hardware or toolchain used).
+| Library | Source | Used by |
+|---|---|---|
+| ESP8266 core (`Wire`, `ESP8266WiFi`, `ESP8266HTTPClient`, `ESP8266WebServer`) | Boards Manager, `esp8266:esp8266` | all sketches |
+| `UrlEncode` | Library Manager | `fall_detector` |
+| `WhatabotAPIClient` | GitHub `WhatabotAPI/WhatabotAPIClient` (not in the Library Manager; CI pins commit `e884214`) | `fall_detector`, `whatabot_setup` |
+| `WiFiManager` (tzapu), `ArduinoJson`, `ArduinoWebsockets` | Library Manager (dependencies of the Whatabot library) | `whatabot_setup` and the Whatabot library |
+
+## Quick start
+
+### Configuration
+
+Credentials are not in the sketches. In each sketch folder that has one, copy the template and fill it in (`secrets.h` is gitignored; never commit it):
+
+```bash
+cp fall_detector/secrets.h.example fall_detector/secrets.h
+# edit WIFI_SSID, WIFI_PASSWORD, WHATABOT_API_KEY, WHATABOT_PHONE (international format)
+```
+
+`relay_webserver/` needs `WIFI_SSID` and `WIFI_PASSWORD`; `whatabot_setup/` needs `WHATABOT_API_KEY` and `WHATABOT_PHONE`.
+
+### Flashing
+
+Arduino IDE: add `http://arduino.esp8266.com/stable/package_esp8266com_index.json` under Preferences, install the "esp8266" board package, install the libraries above, choose board "NodeMCU 1.0 (ESP-12E Module)", open `fall_detector/fall_detector.ino`, and upload.
+
+arduino-cli:
+
+```bash
+arduino-cli core install esp8266:esp8266
+arduino-cli lib install UrlEncode WiFiManager ArduinoJson ArduinoWebsockets
+git clone https://github.com/WhatabotAPI/WhatabotAPIClient.git "$(arduino-cli config get directories.user)/libraries/WhatabotAPIClient"
+arduino-cli compile --fqbn esp8266:esp8266:nodemcuv2 fall_detector
+arduino-cli upload  --fqbn esp8266:esp8266:nodemcuv2 -p /dev/ttyUSB0 fall_detector
+```
+
+Open the Serial Monitor at **9600 baud** (`Serial.begin(9600)` in `fall_detector`). The sketch prints the scaled acceleration value every loop and the trigger messages. The sketch blocks in `setup()` until Wi-Fi connects (no timeout).
+
+There is no web UI, so there is no deploy step beyond flashing the board.
+
+## Detection algorithm (`fall_detector/fall_detector.ino`)
+
+Each `loop()` iteration reads 14 bytes from the MPU6050 (registers from `0x3B`), applies fixed per-axis offsets, and computes:
+
+- `Amp = int(sqrt(ax^2 + ay^2 + az^2) * 10)`, where `ax = (AcX - 2050) / 16384`, `ay = (AcY - 77) / 16384`, `az = (AcZ - 1947) / 16384` (so about 1 g reads as 10, assuming the +/-2 g range).
+- `angleChange = sqrt(gx^2 + gy^2 + gz^2)` in deg/s, with `g = (Gy + offset) / 131.07`.
+
+State machine (all counts are loop iterations, not clock time; there is no `delay()` in the loop, so the real duration depends on I2C and serial-print time):
+
+| Stage | Condition in code | Timeout |
+|---|---|---|
+| Trigger 1, free fall | `Amp <= 2` (about 0.2 g) while trigger 2 is not set | cleared after 6 loops without trigger 2 |
+| Trigger 2, impact | while trigger 1 is set: `Amp >= 12` (about 1.2 g) | cleared after 6 loops without trigger 3 |
+| Trigger 3, rotation | while trigger 2 is set: `30 <= angleChange <= 400` deg/s | none, but see next row |
+| Stillness check | once trigger 3 has counted 10 loops: `0 <= angleChange <= 10` deg/s | if not still, trigger 3 is reset (no alert) |
+| Alert | all of the above | HTTP GET to the Whatabot API with text "A fall was detected" |
+
+Code comments mention 0.4 g, 3 g, 0.5 s and 80-100 degrees; these do not match the numeric thresholds above, which are the ones that apply. Note also that the register reads shift the high byte by 9 instead of 8 (see Known issues), which distorts the scaled values; the offsets were tuned against that code, so the "about 0.2 g / 1.2 g" figures are approximate. Thresholds were set by the authors and are not validated.
+
+## Example output
+
+No screenshots (firmware, no UI). Real serial output from the sensor demo, recorded earlier by the author (`docs/GyroValues.txt`, first lines; this is the MPU6050 read-out used to calibrate, not a fall alert):
+
+```text
+Acceleration X: -76.84, Y: -55.16, Z: -38.58 m/s^2
+Rotation X: -3.27, Y: 0.00, Z: -13.43 rad/s
+
+Acceleration X: -140.27, Y: -52.71, Z: -38.58 m/s^2
+Rotation X: -3.27, Y: 0.00, Z: -16.70 rad/s
+```
+
+The fall detector itself prints the scaled acceleration each loop and a trigger message at each stage; it has not been run on hardware in this repository.
+
+## Tests and CI
+
+There are no unit tests. The check is a compile job: `.github/workflows/ci.yml` compiles all four sketches (`fall_detector`, `relay_webserver`, `whatabot_setup`, `gyro_roll_pitch_yaw`) for `esp8266:esp8266:nodemcuv2` on every push and pull request, copying `secrets.h.example` to `secrets.h` first. Nothing has been flashed or run on hardware in this repository's history, so detection behaviour is read from the code, not measured, and no detection accuracy or false-alarm data exists.
+
+## Limitations
+
+Thresholds are untuned and not validated on hardware.
+
+- False positives: dropping or throwing the device, sitting down hard then staying still, a sharp jolt in a vehicle, or putting the device down after a quick turn can reproduce free-fall, spike and stillness.
+- False negatives: slow or cushioned falls (against a wall, onto a bed or sofa, a fall broken by grabbing furniture) may never drop below the free-fall threshold or exceed the impact threshold; a person who keeps moving after the fall fails the stillness check; the free-fall and impact windows are only 6 loops, so a slow loop rate can miss them.
+- A single wrist- or waist-worn sensor with fixed offsets is sensitive to mounting orientation and per-board calibration.
+- Delivery depends on Wi-Fi being up and on a third-party WhatsApp bridge; there is no retry, no cancel button, and no local alarm. Not a certified medical or safety device.
+
+## Known issues
+
+- The raw-register reads in `fall_detector.ino` shift the high byte by 9 (`<<9`); the MPU6050 datasheet layout is a shift by 8. Calibration offsets were tuned with this code, so verify before changing.
+- The Wi-Fi connect loop has no timeout and the main loop has no delay, so detection windows are not in real time units.
 
 ## Project structure
 
+```text
+fall_detector/fall_detector.ino      main sketch
+fall_detector/secrets.h.example      credentials template (copy to secrets.h)
+gyro_roll_pitch_yaw/                 sensor demo (roll/pitch/yaw)
+relay_webserver/                     Wi-Fi relay HTTP server (+ secrets.h.example)
+whatabot_setup/                      Whatabot websocket client example (+ secrets.h.example)
+assets/                              README mascot, banner, comic and wiring.svg
+docs/GyroValues.txt                  sample serial output
+.github/workflows/ci.yml             arduino-cli compile check
 ```
-fall_detector/fall_detector.ino            main sketch
-gyro_roll_pitch_yaw/                       sensor demo (roll/pitch/yaw)
-relay_webserver/                           Wi-Fi relay HTTP server
-whatabot_setup/                            Whatabot websocket client example
-docs/GyroValues.txt                        sample serial output
-```
-
-## Known issues (not changed in this PR)
-
-- The raw-register reads in `fall_detector.ino` shift the high byte by 9 (`<<9`); the MPU6050 datasheet layout is a shift by 8. Calibration offsets were tuned with this code, so verify before changing.
-- The Wi-Fi connect loop has no timeout.
-
-## Results
-
-None recorded; no detection accuracy or false-alarm data exists in the repository.
 
 ## Roadmap
 
@@ -126,4 +208,6 @@ None recorded; no detection accuracy or false-alarm data exists in the repositor
 
 ## Security note
 
-An earlier commit contained a Whatabot API key, a phone number and Wi-Fi credentials. They are now placeholders in the working tree but remain in git history; rotate them.
+An earlier commit contained a Whatabot API key, a phone number and Wi-Fi credentials. They are now placeholders and real values go in the gitignored `secrets.h`, but the old ones remain in git history; rotate them.
+
+Third-party: Whatabot API (service terms apply) and Arduino libraries under their own licences. No datasets, and no LICENSE file yet.

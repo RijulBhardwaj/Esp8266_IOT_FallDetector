@@ -16,12 +16,12 @@ byte trigger1count=0; //stores the counts past since trigger 1 was set true
 byte trigger2count=0; //stores the counts past since trigger 2 was set true
 byte trigger3count=0; //stores the counts past since trigger 3 was set true
 int angleChange=0;
-// WiFi network info.
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
-//
-String mobile_number = "+10000000000";
-String api_key = "YOUR_WHATABOT_API_KEY";
+// Credentials live in secrets.h (copy secrets.h.example to secrets.h; it is gitignored).
+#include "secrets.h"
+const char* ssid = WIFI_SSID;
+const char* password = WIFI_PASSWORD;
+String mobile_number = WHATABOT_PHONE;
+String api_key = WHATABOT_API_KEY;
 //send message
 void send_whatsapp_message(String message){
 
