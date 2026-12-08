@@ -28,7 +28,7 @@
 </p>
 <!-- LIVE_DEMO -->
 <p align="center">
-<a href="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml/badge.svg?branch=ccr-89469e25-qxfhkm" alt="CI (firmware compile)"></a>
+<a href="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml"><img src="https://github.com/RijulBhardwaj/esp8266_iot_falldetector/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI (firmware compile)"></a>
 </p>
 
 <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&color=22C55E&background=0D1117&width=600&center=true&vCenter=true&lines=upload+fall_detector%2Ffall_detector.ino" alt="Animated terminal line typing: upload fall_detector/fall_detector.ino">
