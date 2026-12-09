@@ -1,0 +1,22 @@
+# managed-by: geo-sync (regenerated from data/profile.json; delete this line to take ownership of the file)
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+type: software
+title: "Low-cost ESP8266 fall detector"
+authors:
+  - given-names: "Rijul"
+    family-names: "Bhardwaj"
+    website: "https://personal-website.rijul-ec21.workers.dev/"
+repository-code: "https://github.com/RijulBhardwaj/Esp8266_IOT_FallDetector"
+url: "https://github.com/RijulBhardwaj/Esp8266_IOT_FallDetector"
+abstract: "Low-cost ESP8266 fall detector: an MPU6050 accelerometer spots falls and alerts helpers over WhatsApp."
+keywords:
+  - "arduino"
+  - "cpp"
+  - "embedded"
+  - "esp8266"
+  - "fall-detection"
+  - "iot"
+  - "mpu6050"
+  - "wearable"
+  - "whatsapp"

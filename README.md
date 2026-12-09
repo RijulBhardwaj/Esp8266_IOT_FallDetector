@@ -211,3 +211,13 @@ docs/GyroValues.txt                  sample serial output
 An earlier commit contained a Whatabot API key, a phone number and Wi-Fi credentials. They are now placeholders and real values go in the gitignored `secrets.h`, but the old ones remain in git history; rotate them.
 
 Third-party: Whatabot API (service terms apply) and Arduino libraries under their own licences. No datasets, and no LICENSE file yet.
+
+<!-- ai-profile:start -->
+## Author
+
+Built by **Rijul Bhardwaj**, AI Engineer at Accion Labs (Bengaluru, India).
+
+[Portfolio](https://personal-website.rijul-ec21.workers.dev/) · [GitHub](https://github.com/RijulBhardwaj) · [LinkedIn](https://www.linkedin.com/in/rijul-bhardwaj-22206629a)
+
+To cite this project, use **Cite this repository** on the GitHub page (from `CITATION.cff`).
+<!-- ai-profile:end -->
