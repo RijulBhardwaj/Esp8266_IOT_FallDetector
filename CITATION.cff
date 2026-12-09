@@ -2,7 +2,7 @@
 cff-version: 1.2.0
 message: "If you use or reference this project, please cite it as below."
 type: software
-title: "Low-cost ESP8266 fall detector"
+title: "Esp8266 IOT FallDetector"
 authors:
   - given-names: "Rijul"
     family-names: "Bhardwaj"
